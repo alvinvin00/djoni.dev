@@ -32,11 +32,7 @@ const featuredProjects = allProjects
 <Layout locale={locale}>
   <HomeHero locale={locale} />
 
-  <FeaturedProjects
-    locale={locale}
-    projects={featuredProjects}
-    client:load
-  />
+  <FeaturedProjects locale={locale} projects={featuredProjects} />
 
   <ContactForm client:load />
 </Layout>
