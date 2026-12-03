@@ -28,8 +28,8 @@ const projects = allProjects
 ---
 
 <Layout locale={locale} title="Projects | Djoni's Den">
-  <div class="min-h-screen pt-24 pb-16">
-    <div class="max-w-7xl mx-auto px-4 md:px-8">
+  <div class="min-h-[calc(100vh-4rem)] flex flex-col justify-center pt-24 pb-16">
+    <div class="max-w-7xl mx-auto px-4 md:px-8 w-full">
       <div class="text-center mb-16">
         <p class="text-sm font-medium text-neon-purple mb-3 tracking-wider uppercase">
           Portfolio
@@ -42,7 +42,7 @@ const projects = allProjects
         </p>
       </div>
 
-      <ProjectGrid projects={projects} locale={locale} client:load />
+      <ProjectGrid projects={projects} locale={locale} />
     </div>
   </div>
 </Layout>

@@ -1,22 +1,74 @@
 import {useState} from 'react';
 
+type Status = 'idle' | 'sending' | 'sent' | 'error';
+
+const initialForm = {name: '', email: '', message: '', company: ''};
+
 export function ContactForm() {
   const [opened, setOpened] = useState(false);
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    message: '',
-  });
   const [disclaimerChecked, setDisclaimerChecked] = useState(false);
+  const [status, setStatus] = useState<Status>('idle');
+  const [error, setError] = useState('');
+  const [pendingSubmit, setPendingSubmit] = useState(false);
+  const [formData, setFormData] = useState(initialForm);
+
+  const send = async () => {
+    setStatus('sending');
+    setError('');
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          message: formData.message,
+          company: formData.company,
+          disclaimerAccepted: disclaimerChecked,
+        }),
+      });
+      if (!res.ok) {
+        const data = (await res.json().catch(() => null)) as {
+          error?: string;
+        } | null;
+        throw new Error(data?.error ?? 'Could not send the message.');
+      }
+      setStatus('sent');
+      setFormData(initialForm);
+      setDisclaimerChecked(false);
+    } catch (e) {
+      setStatus('error');
+      setError(e instanceof Error ? e.message : 'Could not send the message.');
+    }
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (status === 'sending') return;
     if (!disclaimerChecked) {
       setOpened(true);
+      setPendingSubmit(true);
+      return;
+    }
+    void send();
+  };
+
+  const acceptDisclaimer = () => {
+    setOpened(false);
+    if (pendingSubmit && disclaimerChecked) {
+      setPendingSubmit(false);
+      void send();
     } else {
-      console.log('Form submitted:', formData);
+      setPendingSubmit(false);
     }
   };
+
+  const set = (key: keyof typeof initialForm) =>
+    (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+      setFormData({...formData, [key]: e.target.value});
+
+  const inputClass =
+    'w-full bg-white/70 dark:bg-white/5 border-2 border-neon-purple/30 dark:border-neon-cyan/30 text-gray-900 dark:text-white placeholder-gray-500 focus:border-neon-purple dark:focus:border-neon-cyan transition-all duration-300 rounded-lg px-4 py-3 outline-none';
 
   return (
     <section className="w-full max-w-2xl mx-auto px-4 py-20">
@@ -41,9 +93,9 @@ export function ContactForm() {
               type="text"
               placeholder="Your name"
               value={formData.name}
-              onChange={(e) => setFormData({...formData, name: e.target.value})}
+              onChange={set('name')}
               required
-              className="w-full bg-white/70 dark:bg-white/5 border-2 border-neon-purple/30 dark:border-neon-cyan/30 text-gray-900 dark:text-white placeholder-gray-500 focus:border-neon-purple dark:focus:border-neon-cyan transition-all duration-300 rounded-lg px-4 py-3 outline-none"
+              className={inputClass}
             />
           </div>
 
@@ -59,11 +111,9 @@ export function ContactForm() {
               type="email"
               placeholder="your.email@example.com"
               value={formData.email}
-              onChange={(e) =>
-                setFormData({...formData, email: e.target.value})
-              }
+              onChange={set('email')}
               required
-              className="w-full bg-white/70 dark:bg-white/5 border-2 border-neon-purple/30 dark:border-neon-cyan/30 text-gray-900 dark:text-white placeholder-gray-500 focus:border-neon-purple dark:focus:border-neon-cyan transition-all duration-300 rounded-lg px-4 py-3 outline-none"
+              className={inputClass}
             />
           </div>
 
@@ -78,21 +128,50 @@ export function ContactForm() {
               id="message"
               placeholder="Tell me about your project or idea..."
               value={formData.message}
-              onChange={(e) =>
-                setFormData({...formData, message: e.target.value})
-              }
+              onChange={set('message')}
               required
               rows={5}
-              className="w-full bg-white/70 dark:bg-white/5 border-2 border-neon-purple/30 dark:border-neon-cyan/30 text-gray-900 dark:text-white placeholder-gray-500 focus:border-neon-purple dark:focus:border-neon-cyan transition-all duration-300 rounded-lg px-4 py-3 outline-none resize-none"
+              className={`${inputClass} resize-none`}
             />
           </div>
 
+          {/* Honeypot: hidden from real users, catches naive bots */}
+          <input
+            type="text"
+            name="company"
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            value={formData.company}
+            onChange={set('company')}
+            className="hidden"
+          />
+
           <button
             type="submit"
-            className="w-full bg-gradient-neon text-white font-semibold py-3 rounded-lg hover:shadow-neon-purple-lg transition-all duration-300 hover:scale-105"
+            disabled={status === 'sending' || status === 'sent'}
+            className="w-full bg-gradient-neon text-white font-semibold py-3 rounded-lg hover:shadow-neon-purple-lg transition-all duration-300 hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
           >
-            Send Message
+            {status === 'sending'
+              ? 'Sending…'
+              : status === 'sent'
+                ? 'Message sent ✓'
+                : 'Send Message'}
           </button>
+
+          {status === 'sent' && (
+            <p className="text-sm text-green-600 dark:text-green-400 text-center">
+              Thanks! I&apos;ll get back to you soon.
+            </p>
+          )}
+          {status === 'error' && (
+            <p
+              role="alert"
+              className="text-sm text-red-600 dark:text-red-400 text-center"
+            >
+              {error}
+            </p>
+          )}
         </form>
       </div>
 
@@ -168,7 +247,7 @@ export function ContactForm() {
                     className="w-5 h-5 border-2 border-neon-purple/30 dark:border-neon-cyan/30 rounded bg-transparent text-neon-purple focus:ring-neon-purple"
                   />
                   <span className="text-gray-700 dark:text-gray-200 text-sm">
-                    I understand and I'm not a government official
+                    I understand and I&apos;m not a government official
                   </span>
                 </label>
               </div>
@@ -183,7 +262,7 @@ export function ContactForm() {
                 </button>
                 <button
                   type="button"
-                  onClick={() => setOpened(false)}
+                  onClick={acceptDisclaimer}
                   disabled={!disclaimerChecked}
                   className="px-4 py-2 bg-gradient-neon text-white rounded-lg hover:shadow-neon-purple-lg transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
