@@ -8,6 +8,7 @@ export function getStaticPaths() {
 }
 
 const {locale} = Astro.params;
+const isId = locale === 'id';
 const allBlogs = await getCollection('blog');
 const blogs = allBlogs
   .filter((b) => b.data.lang === locale)
@@ -25,22 +26,28 @@ const blogs = allBlogs
   }));
 ---
 
-<Layout locale={locale} title="Blog | Djoni's Den">
-  <div class="min-h-[calc(100vh-4rem)] flex flex-col justify-center pt-24 pb-16">
-    <div class="max-w-7xl mx-auto px-4 md:px-8 w-full">
-      <div class="text-center mb-16">
-        <p class="text-sm font-medium text-neon-purple mb-3 tracking-wider uppercase">
-          Thoughts & Ideas
-        </p>
-        <h1 class="text-4xl md:text-6xl font-bold mb-4">
-          <span class="bg-gradient-neon bg-clip-text text-transparent">Blog</span>
-        </h1>
-        <p class="text-gray-600 max-w-xl mx-auto text-lg dark:text-gray-400">
-          Insights about technology, development, and creative solutions.
-        </p>
-      </div>
+<Layout
+  locale={locale}
+  title={isId ? "Blog | Djoni's Den" : "Blog | Djoni's Den"}
+>
+  <div class="mx-auto max-w-6xl px-4 pb-20 pt-28 md:px-8 md:pt-32">
+    <header class="mb-12">
+      <p class="font-mono text-xs text-accent">
+        <span class="text-subtle">$</span> ls ./blog
+      </p>
+      <h1 class="mt-2 text-4xl font-semibold sm:text-5xl">Blog</h1>
+      <p class="mt-3 max-w-xl text-muted">
+        {
+          isId
+            ? 'Catatan tentang teknologi, development, dan hal-hal di sekitarnya.'
+            : 'Notes on technology, development, and the things around them.'
+        }
+      </p>
+      <p class="mt-4 font-mono text-xs text-subtle">
+        {blogs.length} {isId ? 'entri' : 'entries'}
+      </p>
+    </header>
 
-      <BlogGrid blogs={blogs} locale={locale} />
-    </div>
+    <BlogGrid blogs={blogs} locale={locale} />
   </div>
 </Layout>

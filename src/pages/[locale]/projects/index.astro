@@ -8,6 +8,7 @@ export function getStaticPaths() {
 }
 
 const {locale} = Astro.params;
+const isId = locale === 'id';
 const allProjects = await getCollection('projects');
 const projects = allProjects
   .filter((p) => p.data.lang === locale)
@@ -27,22 +28,30 @@ const projects = allProjects
   }));
 ---
 
-<Layout locale={locale} title="Projects | Djoni's Den">
-  <div class="min-h-[calc(100vh-4rem)] flex flex-col justify-center pt-24 pb-16">
-    <div class="max-w-7xl mx-auto px-4 md:px-8 w-full">
-      <div class="text-center mb-16">
-        <p class="text-sm font-medium text-neon-purple mb-3 tracking-wider uppercase">
-          Portfolio
-        </p>
-        <h1 class="text-4xl md:text-6xl font-bold mb-4">
-          <span class="bg-gradient-neon bg-clip-text text-transparent">Projects</span>
-        </h1>
-        <p class="text-gray-600 max-w-xl mx-auto text-lg dark:text-gray-400">
-          A collection of my work, from web applications to mobile development.
-        </p>
-      </div>
+<Layout
+  locale={locale}
+  title={isId ? "Proyek | Djoni's Den" : "Projects | Djoni's Den"}
+>
+  <div class="mx-auto max-w-6xl px-4 pb-20 pt-28 md:px-8 md:pt-32">
+    <header class="mb-12">
+      <p class="font-mono text-xs text-accent">
+        <span class="text-subtle">$</span> ls ./projects
+      </p>
+      <h1 class="mt-2 text-4xl font-semibold sm:text-5xl">
+        {isId ? 'Proyek' : 'Projects'}
+      </h1>
+      <p class="mt-3 max-w-xl text-muted">
+        {
+          isId
+            ? 'Kumpulan karya saya, dari aplikasi web sampai mobile.'
+            : 'A collection of my work, from web applications to mobile development.'
+        }
+      </p>
+      <p class="mt-4 font-mono text-xs text-subtle">
+        {projects.length} {isId ? 'entri' : 'entries'}
+      </p>
+    </header>
 
-      <ProjectGrid projects={projects} locale={locale} />
-    </div>
+    <ProjectGrid projects={projects} locale={locale} />
   </div>
 </Layout>

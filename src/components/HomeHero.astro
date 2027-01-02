@@ -4,74 +4,119 @@ interface Props {
 }
 
 const {locale} = Astro.props;
+const isId = locale === 'id';
 
 const copy = {
   en: {
-    eyebrow: 'Software Engineer & Creative Developer',
-    subtitle:
-      'A digital space where thoughts meet code, creativity meets technology, and ideas turn into reality.',
-    ctaPrimary: 'View Projects',
-    ctaSecondary: 'About Me',
+    command: 'whoami',
+    role: 'Software Engineer & Creative Developer',
+    description:
+      'I design and ship web and mobile products — from Flutter apps to React front ends to the infrastructure they run on.',
+    facts: [
+      'location: Indonesia',
+      'focus: web + mobile',
+      'stack: TypeScript · React · Flutter',
+    ],
+    ctaPrimary: 'view projects',
+    ctaSecondary: 'about.md',
   },
   id: {
-    eyebrow: 'Software Engineer & Creative Developer',
-    subtitle:
-      'Ruang digital tempat pikiran bertemu kode, kreativitas bertemu teknologi, dan ide berubah jadi nyata.',
-    ctaPrimary: 'Lihat Proyek',
-    ctaSecondary: 'Tentang Saya',
+    command: 'whoami',
+    role: 'Software Engineer & Creative Developer',
+    description:
+      'Saya merancang dan mengirim produk web dan mobile — dari aplikasi Flutter, front end React, sampai infrastruktur yang menjalankannya.',
+    facts: [
+      'lokasi: Indonesia',
+      'fokus: web + mobile',
+      'stack: TypeScript · React · Flutter',
+    ],
+    ctaPrimary: 'lihat proyek',
+    ctaSecondary: 'about.md',
   },
 } as const;
 
-const t = copy[(locale === 'id' ? 'id' : 'en') as keyof typeof copy];
+const t = copy[isId ? 'id' : 'en'];
 ---
 
-<section class="relative min-h-[80vh] flex items-center justify-center px-4 overflow-hidden">
-  <!-- Background adapts to theme -->
-  <div
-    class="absolute inset-0 bg-gradient-to-b from-white via-white to-gray-50 dark:from-dark-bg dark:via-dark-bg dark:to-dark-card"
-  >
-  </div>
-  <div class="absolute inset-0 opacity-30">
-    <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-neon-purple/10 rounded-full blur-[128px]" />
-    <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-neon-cyan/10 rounded-full blur-[128px]" />
-  </div>
+<section
+  class="relative overflow-hidden px-4 pb-20 pt-28 sm:pb-28 sm:pt-36 md:px-8"
+>
+  <div class="mx-auto max-w-5xl">
+    <div class="win reveal">
+      <!-- Window chrome -->
+      <div class="win-bar">
+        <span class="win-dot bg-[#ff5f57]"></span>
+        <span class="win-dot bg-[#febc2e]"></span>
+        <span class="win-dot bg-[#28c840]"></span>
+        <span class="ml-3 truncate">alvin@djoni.dev — zsh</span>
+        <span class="ml-auto hidden text-subtle sm:inline">80×24</span>
+      </div>
 
-  <div class="relative z-10 max-w-3xl mx-auto text-center">
-    <p class="text-sm font-medium text-neon-purple mb-4 tracking-wider uppercase reveal">
-      {t.eyebrow}
-    </p>
-    <h1 class="text-5xl md:text-7xl font-extrabold mb-6 reveal reveal-delay-1">
-      <span class="bg-gradient-neon bg-clip-text text-transparent">
-        Djoni&apos;s Den
-      </span>
-    </h1>
-    <p
-      class="text-lg md:text-xl text-gray-600 dark:text-gray-300 mb-10 max-w-xl mx-auto leading-relaxed reveal reveal-delay-2"
-    >
-      {t.subtitle}
-    </p>
-    <div class="flex flex-wrap gap-4 justify-center reveal reveal-delay-3">
+      <!-- Terminal body -->
+      <div class="p-6 sm:p-10 md:p-14">
+        <p class="font-mono text-sm text-muted">
+          <span class="text-accent">$</span> {t.command}
+        </p>
+
+        <h1 class="mt-4 text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
+          Alvin Leonardo <span class="text-accent">Djoni</span>
+        </h1>
+
+        <p class="mt-4 font-mono text-base text-amber sm:text-lg">
+          {t.role}
+        </p>
+
+        <p class="mt-6 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+          {t.description}
+        </p>
+
+        <div class="mt-8 flex flex-wrap gap-2">
+          {
+            t.facts.map((fact) => (
+              <span class="chip">
+                <span class="text-accent" aria-hidden="true">
+                  #
+                </span>
+                {fact}
+              </span>
+            ))
+          }
+        </div>
+
+        <div class="mt-10 flex flex-wrap items-center gap-3">
+          <a
+            href={`/${locale}/projects`}
+            class="inline-flex items-center gap-2 rounded-md bg-accent px-5 py-3 font-mono text-sm font-semibold text-accent-fg transition-opacity hover:opacity-90 focus-visible:outline-offset-4"
+            data-astro-prefetch
+          >
+            <span aria-hidden="true">→</span>
+            {t.ctaPrimary}
+          </a>
+          <a
+            href={`/${locale}/about`}
+            class="inline-flex items-center gap-2 rounded-md border border-line-strong px-5 py-3 font-mono text-sm font-medium text-fg transition-colors hover:border-accent hover:text-accent focus-visible:outline-offset-4"
+            data-astro-prefetch
+          >
+            <span class="text-subtle" aria-hidden="true">$</span>
+            cat {t.ctaSecondary}
+          </a>
+        </div>
+
+        <p class="mt-10 font-mono text-sm text-muted">
+          <span class="text-accent">$</span>
+          <span class="cursor"> </span>
+        </p>
+      </div>
+    </div>
+
+    <!-- Scroll hint -->
+    <div class="mt-8 flex justify-center">
       <a
-        href={`/${locale}/projects`}
-        class="bg-gradient-neon text-white font-semibold px-8 py-3 rounded-xl hover:shadow-neon-purple-lg transition-all duration-300 hover:scale-105 inline-block focus-ring"
-        data-astro-prefetch
+        href="#featured"
+        class="font-mono text-xs text-subtle transition-colors hover:text-accent"
       >
-        {t.ctaPrimary}
-      </a>
-      <a
-        href={`/${locale}/about`}
-        class="px-8 py-3 rounded-xl font-semibold border border-gray-300 text-gray-600 hover:border-neon-purple/50 hover:text-gray-900 transition-all duration-300 inline-block focus-ring dark:border-gray-700 dark:text-gray-300 dark:hover:text-white"
-        data-astro-prefetch
-      >
-        {t.ctaSecondary}
+        {isId ? '↓ gulir untuk melihat karya' : '↓ scroll to see work'}
       </a>
     </div>
-  </div>
-
-  <!-- Scroll indicator -->
-  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
-    <svg class="w-5 h-5 text-gray-500 dark:text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-    </svg>
   </div>
 </section>

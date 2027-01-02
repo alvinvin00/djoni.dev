@@ -13,6 +13,8 @@
   },
   "dependencies": {
     "@astrojs/vercel": "^12.0.0",
+    "@fontsource-variable/inter": "^6.0.2",
+    "@fontsource-variable/jetbrains-mono": "^6.0.2",
     "@icons-pack/react-simple-icons": "^13.16.0",
     "clsx": "^2.1.1",
     "dayjs": "^1.11.23",

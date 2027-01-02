@@ -2,24 +2,43 @@
 import Layout from '@/layouts/Layout.astro';
 ---
 
-<Layout locale="en" title="404 - Not Found | Djoni's Den">
-  <div class="min-h-screen flex items-center justify-center px-4">
-    <div class="text-center">
-      <h1 class="text-8xl font-extrabold bg-gradient-neon bg-clip-text text-transparent mb-4">
-        404
-      </h1>
-      <p class="text-xl text-gray-600 mb-8 dark:text-gray-400">
-        The page you're looking for doesn't exist.
-      </p>
-      <a
-        href="/en"
-        class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-neon text-white hover:shadow-neon-purple-lg transition-all duration-300"
-      >
-        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
-        </svg>
-        Go Home
-      </a>
+<Layout locale="en" title="404 — Not Found | djoni.dev">
+  <div class="mx-auto flex min-h-[80vh] max-w-3xl flex-col justify-center px-4 pt-24 md:px-8">
+    <div class="win">
+      <div class="win-bar">
+        <span class="win-dot bg-[#ff5f57]"></span>
+        <span class="win-dot bg-[#febc2e]"></span>
+        <span class="win-dot bg-[#28c840]"></span>
+        <span class="ml-3">zsh — exit 1</span>
+      </div>
+      <div class="p-6 font-mono sm:p-10">
+        <p class="text-sm text-muted">
+          <span class="text-accent">$</span> cd /this-page
+        </p>
+        <p class="mt-1 text-sm text-danger">
+          cd: no such file or directory
+        </p>
+
+        <p class="mt-8 text-6xl font-semibold tracking-tight sm:text-7xl">
+          404<span class="text-accent">.</span>
+        </p>
+
+        <p class="mt-4 max-w-md text-sm leading-relaxed text-muted">
+          The page you're looking for doesn't exist — or it moved somewhere
+          else.
+        </p>
+
+        <p class="mt-1 max-w-md text-sm leading-relaxed text-subtle">
+          Halaman yang kamu cari tidak ada.
+        </p>
+
+        <a
+          href="/en"
+          class="mt-8 inline-flex items-center gap-2 rounded-md bg-accent px-5 py-3 text-sm font-semibold text-accent-fg transition-opacity hover:opacity-90"
+        >
+          <span aria-hidden="true">→</span> cd ~
+        </a>
+      </div>
     </div>
   </div>
 </Layout>
