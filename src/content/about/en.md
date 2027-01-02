@@ -28,13 +28,13 @@ Most of my projects serve Indonesian communities — farmers, malls, universitie
 
 ## Tech I Work With
 
-**Frontend:** React, Next.js, JavaScript, TypeScript, Gatsby, Remix, Astro, Tailwind CSS
-**Mobile:** Flutter, Dart, Android, Kotlin
-**Backend:** Laravel, PHP, Express.js, Node.js, Firebase
-**Database:** MySQL, PostgreSQL
-**DevOps & Cloud:** Docker, CI/CD, AWS, Git
-**Languages:** JavaScript, TypeScript, Dart, PHP, Python, Kotlin
-**Tools:** Biome, VS Code
+- **Frontend:** React, Next.js, JavaScript, TypeScript, Gatsby, Remix, Astro, Tailwind CSS
+- **Mobile:** Flutter, Dart, Android, Kotlin
+- **Backend:** Laravel, PHP, Express.js, Node.js, Firebase
+- **Database:** MySQL, PostgreSQL
+- **DevOps & Cloud:** Docker, CI/CD, AWS, Git
+- **Languages:** JavaScript, TypeScript, Dart, PHP, Python, Kotlin
+- **Tools:** Biome, VS Code
 
 I'm always exploring new tools and frameworks, but I try to go deep rather than wide. The best technology is the one that solves the problem without creating new ones.
 

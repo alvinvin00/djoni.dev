@@ -28,13 +28,13 @@ Kebanyakan project gue melayani komunitas Indonesia — petani, mall, universita
 
 ## Tech yang Gue Pakai
 
-**Frontend:** React, Next.js, JavaScript, TypeScript, Gatsby, Remix, Astro, Tailwind CSS
-**Mobile:** Flutter, Dart, Android, Kotlin
-**Backend:** Laravel, PHP, Express.js, Node.js, Firebase
-**Database:** MySQL, PostgreSQL
-**DevOps & Cloud:** Docker, CI/CD, AWS, Git
-**Languages:** JavaScript, TypeScript, Dart, PHP, Python, Kotlin
-**Tools:** Biome, VS Code
+- **Frontend:** React, Next.js, JavaScript, TypeScript, Gatsby, Remix, Astro, Tailwind CSS
+- **Mobile:** Flutter, Dart, Android, Kotlin
+- **Backend:** Laravel, PHP, Express.js, Node.js, Firebase
+- **Database:** MySQL, PostgreSQL
+- **DevOps & Cloud:** Docker, CI/CD, AWS, Git
+- **Languages:** JavaScript, TypeScript, Dart, PHP, Python, Kotlin
+- **Tools:** Biome, VS Code
 
 Gue selalu explore tools dan framework baru, tapi lebih milih depth daripada breadth. Teknologi terbaik adalah yang solve masalah tanpa bikin masalah baru.
 

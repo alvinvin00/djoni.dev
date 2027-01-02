@@ -4,7 +4,7 @@ author: Alvin Leonardo
 date: 2023-12-1
 lang: en
 slug: taniyuk-refactor
-thumbnail: /images/taniyuk-refactor.png
+thumbnail: /media/projects/taniyuk/taniyuk.png
 description: A backstory during the time I refactored Taniyuk.
 categories:
   - web
