@@ -104,11 +104,11 @@ const status = project.data.status
       </header>
 
       {project.data.thumbnail && (
-        <div class="mb-12 overflow-hidden rounded-xl border border-line bg-inset">
+        <div class="mb-12 flex justify-center overflow-hidden rounded-xl border border-line bg-inset p-4">
           <img
             src={project.data.thumbnail}
             alt={project.data.title}
-            class="max-h-[50vh] w-full object-cover object-top"
+            class="max-h-[65vh] w-auto max-w-full rounded-lg object-contain"
           />
         </div>
       )}
