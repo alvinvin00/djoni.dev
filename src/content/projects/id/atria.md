@@ -22,8 +22,6 @@ tags:
 
 Atria adalah platform concierge dan wayfinding avatar VRM multi-booth untuk mall, kampus, rumah sakit, bandara, dan pameran. Satu server gateway melayani banyak kiosk touchscreen — tiap booth punya lokasi lantai, orientasi, avatar 3D VRM, chat LLM, dan floorplan SVG interaktif dengan pin "Anda di Sini".
 
-**Status:** `Belum rilis — aktif dikembangkan` (repo privat, Des 2026).
-
 ## Highlight
 
 - Fleet multi-booth: satu server, dengan lantai, zona, koordinat, orientasi, dan idle timeout per booth.

@@ -26,8 +26,6 @@ tags:
 
 CanvasQL is a prompt-to-dashboard analytical canvas. It turns natural-language prompts into live, interactive ClickHouse dashboards you can view directly in the browser and export as standalone React Router v8 code.
 
-**Status:** `Unreleased — active development` (private repositories, Oct 2026).
-
 ## Highlights
 
 - Natural language to ClickHouse: text-to-OLAP without hand-writing SQL.

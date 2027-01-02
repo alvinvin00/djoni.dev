@@ -72,14 +72,9 @@ export function FeaturedProjects({
                 <h3 className="font-mono text-base font-medium leading-snug transition-colors group-hover:text-accent">
                   {project.title}
                 </h3>
-                <div className="flex shrink-0 flex-col items-end gap-1 font-mono text-xs text-subtle">
-                  <span>{new Date(project.date).getFullYear()}</span>
-                  {project.status === 'unreleased' && (
-                    <span className="text-amber">
-                      [{isId ? 'belum rilis' : 'unreleased'}]
-                    </span>
-                  )}
-                </div>
+                <span className="shrink-0 font-mono text-xs text-subtle">
+                  {new Date(project.date).getFullYear()}
+                </span>
               </div>
 
               <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted">
@@ -115,10 +110,10 @@ export function FeaturedProjects({
                       href={project.link}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={`${project.title} — live site`}
+                      aria-label={`${project.title} — project link`}
                       className="relative z-10 text-muted transition-colors hover:text-accent"
                     >
-                      [live]
+                      [link]
                     </a>
                   )}
                 </div>

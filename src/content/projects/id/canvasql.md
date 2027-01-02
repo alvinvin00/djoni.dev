@@ -26,8 +26,6 @@ tags:
 
 CanvasQL adalah canvas analitik prompt-to-dashboard. Prompt bahasa natural diubah jadi dashboard analitik ClickHouse yang live dan interaktif — bisa langsung dilihat di browser dan diekspor jadi kode React Router v8 standalone.
 
-**Status:** `Belum rilis — aktif dikembangkan` (repo privat, Okt 2026).
-
 ## Highlight
 
 - Bahasa natural ke ClickHouse: text-to-OLAP tanpa menulis SQL manual.

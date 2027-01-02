@@ -2,11 +2,11 @@
 title: Taniyuk
 slug: taniyuk
 lang: en
-description: A web platform designed to simplify and bring transparency to the process of selling rubber for rubber farmer.
+description: A web platform that makes rubber selling simpler and more transparent for Indonesian rubber farmers.
 thumbnail: /media/projects/taniyuk/taniyuk.png
 author: Alvin Leonardo
 link: https://taniyuk.com
-date: 2022-3-01
+date: 2022-03-01
 status: handed-off
 categories:
   - web
@@ -18,26 +18,16 @@ tags:
   - gatsby
 ---
 
-# Taniyuk
+Taniyuk is a web platform that simplifies rubber selling and makes the process more transparent for Indonesian rubber farmers.
 
-Taniyuk is a web platform designed to simplify and bring transparency to the process of selling rubber for rubber
-farmer.
+Handed off in 2024.
 
-Project Status: `Not developed by me anymore since 2024`
+## Highlights
 
-Tech Stack used:
+- Transparent rubber selling flow for farmers
+- Frontend built and maintained from design to production
+- Design, frontend development, and frontend maintenance
 
-* Gatsby
-* Next.js
-* React
-* TailwindCSS
-* MUI
-* Laravel
+## Tech stack
 
-Job responsibilities:
-
-* Designing the UI/UX
-* Developing the frontend
-* Maintaining the frontend
-
-## Screenshots
+Gatsby, Next.js, React, Tailwind CSS, MUI, Laravel.

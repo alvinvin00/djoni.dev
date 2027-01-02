@@ -22,11 +22,6 @@ function statusMeta(status: string | undefined, isId: boolean) {
       return {label: isId ? 'selesai' : 'completed', className: 'text-accent'};
     case 'archived':
       return {label: isId ? 'arsip' : 'archived', className: 'text-subtle'};
-    case 'unreleased':
-      return {
-        label: isId ? 'belum rilis' : 'unreleased',
-        className: 'text-amber',
-      };
     default:
       return {label: status ?? 'unknown', className: 'text-subtle'};
   }
@@ -90,7 +85,11 @@ export function ProjectGrid({
               )}
 
               <div className="mt-auto flex items-center justify-between gap-3 border-t border-line pt-4 font-mono text-xs">
-                <span className={status.className}>[{status.label}]</span>
+                {project.status && project.status !== 'unreleased' ? (
+                  <span className={status.className}>[{status.label}]</span>
+                ) : (
+                  <span />
+                )}
                 <div className="flex gap-3">
                   {project.github && (
                     <a
@@ -108,10 +107,10 @@ export function ProjectGrid({
                       href={project.link}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={`${project.title} — live site`}
+                      aria-label={`${project.title} — project link`}
                       className="relative z-10 text-muted transition-colors hover:text-accent"
                     >
-                      [live]
+                      [link]
                     </a>
                   )}
                 </div>

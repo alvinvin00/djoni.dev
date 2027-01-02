@@ -31,12 +31,8 @@ const statusMap: Record<string, {label: string; className: string}> = {
   },
   completed: {label: isId ? 'selesai' : 'completed', className: 'text-accent'},
   archived: {label: isId ? 'arsip' : 'archived', className: 'text-subtle'},
-  unreleased: {
-    label: isId ? 'belum rilis' : 'unreleased',
-    className: 'text-amber',
-  },
 };
-const status = project.data.status
+const status = project.data.status && project.data.status !== 'unreleased'
   ? statusMap[project.data.status]
   : undefined;
 ---
@@ -100,7 +96,8 @@ const status = project.data.status
                 rel="noopener noreferrer"
                 class="inline-flex min-h-11 items-center gap-2 rounded-lg border border-line-strong px-4 py-2.5 font-mono text-xs text-fg transition-colors hover:border-accent hover:text-accent"
               >
-                <span class="text-subtle" aria-hidden="true">↗</span> live site
+                <span class="text-subtle" aria-hidden="true">↗</span>
+                {isId ? 'buka' : 'open'}
               </a>
             )}
           </div>
