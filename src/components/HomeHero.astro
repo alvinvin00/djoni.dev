@@ -1,122 +1,127 @@
 ---
-interface Props {
-  locale: string;
+interface HeroProject {
+  slug: string;
+  title: string;
+  date: string;
 }
 
-const {locale} = Astro.props;
+interface Props {
+  locale: string;
+  projects: HeroProject[];
+}
+
+const {locale, projects = []} = Astro.props;
 const isId = locale === 'id';
 
 const copy = {
   en: {
-    command: 'whoami',
     role: 'Software Engineer & Creative Developer',
     description:
       'I design and ship web and mobile products — from Flutter apps to React front ends to the infrastructure they run on.',
-    facts: [
-      'location: Indonesia',
-      'focus: web + mobile',
-      'stack: TypeScript · React · Flutter',
-    ],
     ctaPrimary: 'view projects',
-    ctaSecondary: 'about.md',
+    ctaSecondary: 'cat about.md',
   },
   id: {
-    command: 'whoami',
     role: 'Software Engineer & Creative Developer',
     description:
       'Saya merancang dan mengirim produk web dan mobile — dari aplikasi Flutter, front end React, sampai infrastruktur yang menjalankannya.',
-    facts: [
-      'lokasi: Indonesia',
-      'fokus: web + mobile',
-      'stack: TypeScript · React · Flutter',
-    ],
     ctaPrimary: 'lihat proyek',
-    ctaSecondary: 'about.md',
+    ctaSecondary: 'cat about.md',
   },
 } as const;
 
 const t = copy[isId ? 'id' : 'en'];
+const recentProjects = projects.slice(0, 3);
 ---
 
-<section
-  class="relative overflow-hidden px-4 pb-20 pt-28 sm:pb-28 sm:pt-36 md:px-8"
->
-  <div class="mx-auto max-w-5xl">
-    <div class="win reveal">
-      <!-- Window chrome -->
+<section class="mx-auto max-w-6xl px-4 pb-20 pt-28 sm:pt-32 md:px-8 lg:pb-28">
+  <div class="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+    <!-- Text column -->
+    <div>
+      <p class="font-mono text-sm text-muted">
+        <span class="text-accent">$</span> whoami
+      </p>
+
+      <h1 class="mt-4 text-4xl font-medium leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
+        Alvin Leonardo <span class="text-accent">Djoni</span>
+      </h1>
+
+      <p class="mt-4 font-mono text-base text-amber sm:text-lg">
+        {t.role}
+      </p>
+
+      <p class="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
+        {t.description}
+      </p>
+
+      <div class="mt-8 flex flex-wrap items-center gap-3">
+        <a
+          href={`/${locale}/projects`}
+          class="inline-flex min-h-12 items-center gap-2 rounded-lg bg-accent px-5 py-3 font-mono text-sm font-medium text-accent-fg transition-opacity hover:opacity-90"
+          data-astro-prefetch
+        >
+          <span aria-hidden="true">→</span>
+          {t.ctaPrimary}
+        </a>
+        <a
+          href={`/${locale}/about`}
+          class="inline-flex min-h-12 items-center gap-2 rounded-lg border border-line-strong px-5 py-3 font-mono text-sm font-medium text-fg transition-colors hover:border-accent hover:text-accent"
+          data-astro-prefetch
+        >
+          <span class="text-subtle" aria-hidden="true">$</span>
+          {t.ctaSecondary}
+        </a>
+      </div>
+    </div>
+
+    <!-- Terminal window: real recent projects -->
+    <div class="win">
       <div class="win-bar">
         <span class="win-dot bg-[#ff5f57]"></span>
         <span class="win-dot bg-[#febc2e]"></span>
         <span class="win-dot bg-[#28c840]"></span>
-        <span class="ml-3 truncate">alvin@djoni.dev — zsh</span>
-        <span class="ml-auto hidden text-subtle sm:inline">80×24</span>
+        <span class="ml-3 truncate">alvin@djoni.dev — ~/projects</span>
       </div>
 
-      <!-- Terminal body -->
-      <div class="p-6 sm:p-10 md:p-14">
-        <p class="font-mono text-sm text-muted">
-          <span class="text-accent">$</span> {t.command}
+      <div class="p-5 font-mono text-sm sm:p-6">
+        <p class="text-muted">
+          <span class="text-accent">$</span> ls ~/projects
         </p>
 
-        <h1 class="mt-4 text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
-          Alvin Leonardo <span class="text-accent">Djoni</span>
-        </h1>
-
-        <p class="mt-4 font-mono text-base text-amber sm:text-lg">
-          {t.role}
-        </p>
-
-        <p class="mt-6 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
-          {t.description}
-        </p>
-
-        <div class="mt-8 flex flex-wrap gap-2">
+        <ul class="mt-2">
           {
-            t.facts.map((fact) => (
-              <span class="chip">
-                <span class="text-accent" aria-hidden="true">
-                  #
-                </span>
-                {fact}
-              </span>
+            recentProjects.map((project) => (
+              <li>
+                <a
+                  href={`/${locale}/projects/${project.slug}`}
+                  class="group flex items-baseline justify-between gap-4 rounded-lg py-1.5 transition-colors focus-visible:outline-offset-2"
+                  data-astro-prefetch
+                >
+                  <span class="truncate text-muted transition-colors group-hover:text-accent">
+                    {project.slug}
+                  </span>
+                  <span class="shrink-0 text-xs text-subtle">
+                    {new Date(project.date).getFullYear()}
+                  </span>
+                </a>
+              </li>
             ))
           }
-        </div>
+        </ul>
 
-        <div class="mt-10 flex flex-wrap items-center gap-3">
-          <a
-            href={`/${locale}/projects`}
-            class="inline-flex items-center gap-2 rounded-md bg-accent px-5 py-3 font-mono text-sm font-semibold text-accent-fg transition-opacity hover:opacity-90 focus-visible:outline-offset-4"
-            data-astro-prefetch
-          >
-            <span aria-hidden="true">→</span>
-            {t.ctaPrimary}
-          </a>
-          <a
-            href={`/${locale}/about`}
-            class="inline-flex items-center gap-2 rounded-md border border-line-strong px-5 py-3 font-mono text-sm font-medium text-fg transition-colors hover:border-accent hover:text-accent focus-visible:outline-offset-4"
-            data-astro-prefetch
-          >
-            <span class="text-subtle" aria-hidden="true">$</span>
-            cat {t.ctaSecondary}
-          </a>
-        </div>
+        <div class="my-5 border-t border-line"></div>
 
-        <p class="mt-10 font-mono text-sm text-muted">
-          <span class="text-accent">$</span>
-          <span class="cursor"> </span>
+        <p class="text-muted">
+          <span class="text-accent">$</span> cat ./stack
+        </p>
+        <p class="mt-2 text-muted">
+          TypeScript · React · Flutter · Docker
+        </p>
+
+        <p class="mt-5 text-muted">
+          <span class="text-accent">$</span><span class="cursor"></span>
         </p>
       </div>
-    </div>
-
-    <!-- Scroll hint -->
-    <div class="mt-8 flex justify-center">
-      <a
-        href="#featured"
-        class="font-mono text-xs text-subtle transition-colors hover:text-accent"
-      >
-        {isId ? '↓ gulir untuk melihat karya' : '↓ scroll to see work'}
-      </a>
     </div>
   </div>
 </section>

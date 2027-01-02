@@ -61,7 +61,7 @@ const status = project.data.status
           </div>
         )}
 
-        <h1 class="text-3xl font-semibold leading-tight sm:text-4xl md:text-5xl">
+        <h1 class="text-3xl font-medium leading-tight sm:text-4xl md:text-5xl">
           {project.data.title}
         </h1>
 
@@ -84,7 +84,7 @@ const status = project.data.status
                 href={project.data.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex items-center gap-2 rounded-md bg-accent px-4 py-2.5 font-mono text-xs font-semibold text-accent-fg transition-opacity hover:opacity-90"
+                class="inline-flex min-h-11 items-center gap-2 rounded-lg bg-accent px-4 py-2.5 font-mono text-xs font-medium text-accent-fg transition-opacity hover:opacity-90"
               >
                 <span aria-hidden="true">→</span> source code
               </a>
@@ -94,7 +94,7 @@ const status = project.data.status
                 href={project.data.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex items-center gap-2 rounded-md border border-line-strong px-4 py-2.5 font-mono text-xs text-fg transition-colors hover:border-accent hover:text-accent"
+                class="inline-flex min-h-11 items-center gap-2 rounded-lg border border-line-strong px-4 py-2.5 font-mono text-xs text-fg transition-colors hover:border-accent hover:text-accent"
               >
                 <span class="text-subtle" aria-hidden="true">↗</span> live site
               </a>
@@ -104,11 +104,11 @@ const status = project.data.status
       </header>
 
       {project.data.thumbnail && (
-        <div class="mb-12 overflow-hidden rounded-lg border border-line bg-inset">
+        <div class="mb-12 overflow-hidden rounded-xl border border-line bg-inset">
           <img
             src={project.data.thumbnail}
             alt={project.data.title}
-            class="max-h-[50vh] w-full object-cover"
+            class="max-h-[50vh] w-full object-cover object-top"
           />
         </div>
       )}

@@ -12,34 +12,34 @@
     "lint:fix": "biome lint ./src"
   },
   "dependencies": {
-    "@astrojs/vercel": "^12.0.0",
-    "@fontsource-variable/inter": "^6.0.2",
+    "@astrojs/vercel": "^12.0.3",
+    "@fontsource-variable/ibm-plex-sans": "^6.0.2",
     "@fontsource-variable/jetbrains-mono": "^6.0.2",
     "@icons-pack/react-simple-icons": "^13.16.0",
     "clsx": "^2.1.1",
     "dayjs": "^1.11.23",
     "embla-carousel": "^8.6.0",
     "embla-carousel-react": "^8.6.0",
-    "lucide-react": "^1.85.0",
-    "motion": "^14.14.0",
+    "lucide-react": "^1.98.0",
+    "motion": "^15.1.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "recharts": "^3.11.3",
-    "resend": "^6.41.0"
+    "resend": "^6.51.3"
   },
   "devDependencies": {
-    "@astrojs/react": "7.1.9",
-    "@astrojs/sitemap": "^3.7.7",
-    "@biomejs/biome": "^2.6.9",
+    "@astrojs/react": "7.1.13",
+    "@astrojs/sitemap": "^3.7.8",
+    "@biomejs/biome": "^2.6.12",
     "@tailwindcss/typography": "^0.5.20",
     "@tailwindcss/vite": "^4.3.5",
-    "@types/node": "26.6.11",
-    "@types/react": "19.3.3",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
-    "astro": "7.4.14",
+    "astro": "7.5.8",
     "tailwindcss": "^4.3.5",
-    "typescript": "7.0.2",
+    "typescript": "7.1.2",
     "zod": "^4.6.7"
   },
-  "packageManager": "pnpm@12.26.0+sha512.5b4e5e08e703dcbc8bfe091e747d1cf70b3449d96da39137b050cb4904f3eaa4ce3cf9e45fb09a3290a64f03d8e8b370f95b90ef9a937fd00fb39f83348345a9"
+  "packageManager": "pnpm@12.31.0"
 }

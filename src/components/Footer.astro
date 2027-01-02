@@ -37,8 +37,8 @@ const footerLinks = [
         <p class="mt-4 max-w-sm text-sm leading-relaxed text-muted">
           {
             isId
-              ? 'Ruang digital tempat pikiran bertemu kode, kreativitas bertemu teknologi, dan ide berubah jadi nyata.'
-              : 'A digital space where thoughts meet code, creativity meets technology, and ideas turn into reality.'
+              ? 'Software engineer di Indonesia. Proyek, catatan, dan hal-hal yang saya jalankan.'
+              : 'Software engineer in Indonesia. Projects, notes, and the things I run.'
           }
         </p>
         <p class="mt-6 text-xs text-subtle">
@@ -59,7 +59,7 @@ const footerLinks = [
                   href={social.url}
                   target={social.url.startsWith('http') ? '_blank' : undefined}
                   rel={social.url.startsWith('http') ? 'noopener noreferrer' : undefined}
-                  class="py-2 text-muted transition-colors hover:text-accent"
+                  class="inline-flex min-h-11 items-center text-muted transition-colors hover:text-accent"
                 >
                   <span class="text-subtle">[</span>{social.label}<span class="text-subtle">]</span>
                 </a>
@@ -75,7 +75,7 @@ const footerLinks = [
               footerLinks.map((link) => (
                 <a
                   href={link.href}
-                  class="py-2 text-muted transition-colors hover:text-accent"
+                  class="inline-flex min-h-11 items-center text-muted transition-colors hover:text-accent"
                   data-astro-prefetch
                 >
                   {link.label}

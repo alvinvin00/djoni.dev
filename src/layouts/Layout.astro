@@ -1,6 +1,6 @@
 ---
 import '@fontsource-variable/jetbrains-mono/index.css';
-import '@fontsource-variable/inter/index.css';
+import '@fontsource-variable/ibm-plex-sans/index.css';
 import '@/styles/globals.css';
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
@@ -40,7 +40,6 @@ const alternateLang = locale === 'en' ? 'id' : 'en';
 
     <script is:inline>
         (function () {
-            document.documentElement.classList.add('js');
             // Dark terminal is the default identity; light is opt-in.
             const theme = localStorage.getItem('theme');
             if (theme === 'light') {
@@ -52,37 +51,10 @@ const alternateLang = locale === 'en' ? 'id' : 'en';
     </script>
 </head>
 <body class="bg-bg text-fg min-h-screen antialiased">
-<div class="pointer-events-none fixed inset-0 -z-10 grid-bg" aria-hidden="true"></div>
 <Header locale={locale}/>
 <main id="main" class="min-h-screen">
     <slot/>
 </main>
 <Footer locale={locale}/>
-
-<script is:inline>
-    // Scroll-triggered reveal animations
-    (function () {
-        const observer = new IntersectionObserver(
-            (entries) => {
-                entries.forEach((entry) => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('revealed');
-                        observer.unobserve(entry.target);
-                    }
-                });
-            },
-            { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
-        );
-
-        function observeAll() {
-            document.querySelectorAll('.reveal:not(.revealed)').forEach((el) => observer.observe(el));
-        }
-
-        observeAll();
-
-        // Re-observe after view transitions
-        document.addEventListener('astro:page-load', observeAll);
-    })();
-</script>
 </body>
 </html>

@@ -138,7 +138,7 @@ export function ContactForm({locale = 'en'}: {locale?: string}) {
 
   const labelClass = 'mb-2 block font-mono text-xs text-muted';
   const inputClass =
-    'w-full rounded-md border border-line bg-inset px-3.5 py-2.5 text-sm text-fg placeholder-subtle outline-none transition-colors focus:border-accent';
+    'w-full rounded-lg border border-line bg-inset px-3.5 py-2.5 text-sm text-fg placeholder-subtle outline-none transition-colors focus:border-accent';
 
   return (
     <section
@@ -150,7 +150,7 @@ export function ContactForm({locale = 'en'}: {locale?: string}) {
           <p className="font-mono text-xs text-accent">
             <span className="text-subtle">$</span> {t.command}
           </p>
-          <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">{t.heading}</h2>
+          <h2 className="mt-2 text-3xl font-medium sm:text-4xl">{t.heading}</h2>
           <p className="mt-3 max-w-sm leading-relaxed text-muted">
             {t.intro}
           </p>
@@ -234,7 +234,7 @@ export function ContactForm({locale = 'en'}: {locale?: string}) {
             <button
               type="submit"
               disabled={status === 'sending' || status === 'sent'}
-              className="inline-flex items-center gap-2 rounded-md bg-accent px-5 py-3 font-mono text-sm font-semibold text-accent-fg transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-3 font-mono text-sm font-medium text-accent-fg transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
             >
               <span aria-hidden="true">$</span>
               {status === 'sending'
@@ -287,7 +287,7 @@ export function ContactForm({locale = 'en'}: {locale?: string}) {
               <div className="flex items-center justify-between gap-4">
                 <h3
                   id="disclaimer-title"
-                  className="text-xl font-semibold text-fg"
+                  className="text-xl font-medium text-fg"
                 >
                   {t.disclaimerTitle}
                 </h3>
@@ -300,8 +300,8 @@ export function ContactForm({locale = 'en'}: {locale?: string}) {
                 </button>
               </div>
 
-              <div className="rounded-md border border-danger/40 bg-danger/10 p-4">
-                <h4 className="mb-2 font-mono text-sm font-semibold text-danger">
+              <div className="rounded-lg border border-danger/40 bg-danger/10 p-4">
+                <h4 className="mb-2 font-mono text-sm font-medium text-danger">
                   {t.govNotice}
                 </h4>
                 <p className="text-sm leading-relaxed text-muted">
@@ -337,7 +337,7 @@ export function ContactForm({locale = 'en'}: {locale?: string}) {
               <button
                 type="button"
                 onClick={() => setOpened(false)}
-                className="rounded-md px-4 py-2 font-mono text-sm text-muted transition-colors hover:text-fg"
+                className="rounded-lg px-4 py-2 font-mono text-sm text-muted transition-colors hover:text-fg"
               >
                 {t.cancel}
               </button>
@@ -345,7 +345,7 @@ export function ContactForm({locale = 'en'}: {locale?: string}) {
                 type="button"
                 onClick={acceptDisclaimer}
                 disabled={!disclaimerChecked}
-                className="rounded-md bg-accent px-4 py-2 font-mono text-sm font-semibold text-accent-fg transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+                className="rounded-lg bg-accent px-4 py-2 font-mono text-sm font-medium text-accent-fg transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
               >
                 {t.continue}
               </button>

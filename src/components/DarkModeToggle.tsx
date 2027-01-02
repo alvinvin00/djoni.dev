@@ -27,7 +27,7 @@ export function DarkModeToggle() {
       <button
         type="button"
         aria-label="Toggle color scheme"
-        className="flex h-9 w-9 items-center justify-center rounded-md border border-line text-muted"
+        className="flex h-9 w-9 items-center justify-center rounded-lg border border-line text-muted"
       >
         <Sun className="h-4 w-4" />
       </button>
@@ -40,7 +40,7 @@ export function DarkModeToggle() {
       onClick={toggle}
       aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
       title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-      className="flex h-9 w-9 items-center justify-center rounded-md border border-line text-muted transition-colors hover:border-line-strong hover:text-accent"
+      className="flex h-9 w-9 items-center justify-center rounded-lg border border-line text-muted transition-colors hover:border-line-strong hover:text-accent"
     >
       {isDark ? (
         <Sun className="h-4 w-4" />
