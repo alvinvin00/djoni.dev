@@ -22,6 +22,11 @@ function statusMeta(status: string | undefined, isId: boolean) {
       return {label: isId ? 'selesai' : 'completed', className: 'text-accent'};
     case 'archived':
       return {label: isId ? 'arsip' : 'archived', className: 'text-subtle'};
+    case 'unreleased':
+      return {
+        label: isId ? 'belum rilis' : 'unreleased',
+        className: 'text-amber',
+      };
     default:
       return {label: status ?? 'unknown', className: 'text-subtle'};
   }

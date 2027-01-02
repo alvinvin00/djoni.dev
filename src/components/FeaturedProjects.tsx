@@ -4,6 +4,7 @@ interface Project {
   description: string;
   thumbnail?: string;
   date: string;
+  status?: string;
   tags?: string[];
   github?: string;
   link?: string;
@@ -71,9 +72,14 @@ export function FeaturedProjects({
                 <h3 className="font-mono text-base font-medium leading-snug transition-colors group-hover:text-accent">
                   {project.title}
                 </h3>
-                <span className="shrink-0 font-mono text-xs text-subtle">
-                  {new Date(project.date).getFullYear()}
-                </span>
+                <div className="flex shrink-0 flex-col items-end gap-1 font-mono text-xs text-subtle">
+                  <span>{new Date(project.date).getFullYear()}</span>
+                  {project.status === 'unreleased' && (
+                    <span className="text-amber">
+                      [{isId ? 'belum rilis' : 'unreleased'}]
+                    </span>
+                  )}
+                </div>
               </div>
 
               <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted">

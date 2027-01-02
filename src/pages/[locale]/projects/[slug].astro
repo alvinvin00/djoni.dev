@@ -31,6 +31,10 @@ const statusMap: Record<string, {label: string; className: string}> = {
   },
   completed: {label: isId ? 'selesai' : 'completed', className: 'text-accent'},
   archived: {label: isId ? 'arsip' : 'archived', className: 'text-subtle'},
+  unreleased: {
+    label: isId ? 'belum rilis' : 'unreleased',
+    className: 'text-amber',
+  },
 };
 const status = project.data.status
   ? statusMap[project.data.status]
