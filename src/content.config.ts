@@ -22,7 +22,7 @@ const blog = defineCollection({
     description: z.string().optional(),
     slug: z.string(),
     tags: z.array(z.string()).optional(),
-    thumbnail: z.string(),
+    thumbnail: z.string().optional(),
     title: z.string(),
     lang: z.enum(['en', 'id']),
     url: z.string().optional(),

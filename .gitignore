@@ -29,6 +29,9 @@ yarn-error.log*
 .env
 .env*.local
 
+# local private notes (never commit)
+/.local/
+
 # vercel
 .vercel
 

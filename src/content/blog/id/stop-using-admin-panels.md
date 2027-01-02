@@ -4,7 +4,6 @@ author: Alvin Leonardo
 date: 2026-07-23
 lang: id
 slug: stop-using-admin-panels
-thumbnail: /media/projects/taniyuk/taniyuk.png
 description: Gue capek sama workflow aaPanel. Git-based deployment dengan Docker adalah satu-satunya cara waras buat ship kode.
 categories:
   - devops

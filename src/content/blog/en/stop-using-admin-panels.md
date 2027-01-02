@@ -4,7 +4,6 @@ author: Alvin Leonardo
 date: 2026-07-23
 lang: en
 slug: stop-using-admin-panels
-thumbnail: /media/projects/taniyuk/taniyuk.png
 description: I'm tired of aaPanel-style workflows. Git-based deployment with Docker is the only sane way to ship code.
 categories:
   - devops

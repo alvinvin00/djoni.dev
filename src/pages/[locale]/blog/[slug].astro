@@ -1,6 +1,7 @@
 ---
 import {getCollection, render} from 'astro:content';
 import dayjs from 'dayjs';
+import BlogCover from '@/components/BlogCover.astro';
 import Layout from '@/layouts/Layout.astro';
 
 export async function getStaticPaths() {
@@ -69,7 +70,7 @@ const {Content} = await render(blog);
         </div>
       </header>
 
-      {blog.data.thumbnail && (
+      {blog.data.thumbnail ? (
         <div class="mb-12 overflow-hidden rounded-xl border border-line bg-inset">
           <img
             src={blog.data.thumbnail}
@@ -77,6 +78,16 @@ const {Content} = await render(blog);
             class="max-h-[50vh] w-full object-cover object-top"
           />
         </div>
+      ) : (
+        <BlogCover
+          variant="banner"
+          title={blog.data.title}
+          slug={blog.data.slug}
+          date={blog.data.date}
+          description={blog.data.description}
+          categories={blog.data.categories}
+          tags={blog.data.tags}
+        />
       )}
 
       <!-- Content -->
