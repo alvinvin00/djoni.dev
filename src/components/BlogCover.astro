@@ -1,0 +1,67 @@
+---
+import dayjs from 'dayjs';
+
+interface Props {
+  title: string;
+  slug: string;
+  date: string;
+  description?: string;
+  categories?: string[];
+  tags?: string[];
+  variant?: 'card' | 'banner';
+}
+
+const {
+  title,
+  slug,
+  date,
+  description,
+  categories,
+  tags,
+  variant = 'card',
+} = Astro.props;
+
+const category = categories?.[0] ?? 'notes';
+const formattedDate = dayjs(date).format('YYYY-MM-DD');
+---
+
+{
+  variant === 'banner' ? (
+    <div class="mb-12 overflow-hidden rounded-xl border border-line bg-surface">
+      <div class="win-bar">
+        <span class="win-dot bg-[#ff5f57]" />
+        <span class="win-dot bg-[#febc2e]" />
+        <span class="win-dot bg-[#28c840]" />
+        <span class="ml-3 truncate">~/blog/{slug}.md</span>
+      </div>
+      <div class="p-6 sm:p-8">
+        <p class="max-w-3xl text-base leading-relaxed text-muted">
+          {description ?? `cat ~/blog/${slug}.md`}
+        </p>
+      </div>
+    </div>
+  ) : (
+    <div class="relative flex aspect-video flex-col overflow-hidden border-b border-line bg-inset">
+      <div class="flex items-center gap-1.5 border-b border-line px-4 py-2 font-mono text-xs text-subtle">
+        <span class="h-2 w-2 rounded-full bg-[#ff5f57]" />
+        <span class="h-2 w-2 rounded-full bg-[#febc2e]" />
+        <span class="h-2 w-2 rounded-full bg-[#28c840]" />
+        <span class="ml-2 truncate">~/blog/{slug}.md</span>
+      </div>
+      <div class="flex flex-1 flex-col justify-between gap-2 p-4">
+        <div class="flex items-center justify-between font-mono text-xs text-subtle">
+          <span class="text-accent">#{category}</span>
+          <time datetime={date}>{formattedDate}</time>
+        </div>
+
+        <h2 class="line-clamp-2 font-mono text-base font-medium leading-snug text-fg">
+          {title}
+        </h2>
+
+        <div class="flex items-center gap-2 truncate font-mono text-xs text-subtle">
+          {tags?.slice(0, 3).map((tag) => <span>#{tag}</span>)}
+        </div>
+      </div>
+    </div>
+  )
+}

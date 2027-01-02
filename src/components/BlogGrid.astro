@@ -1,0 +1,90 @@
+---
+import BlogCover from '@/components/BlogCover.astro';
+
+interface Blog {
+  slug: string;
+  title: string;
+  description?: string;
+  thumbnail?: string;
+  date: string;
+  tags?: string[];
+  categories?: string[];
+}
+
+interface Props {
+  blogs: Blog[];
+  locale: string;
+}
+
+const {blogs, locale} = Astro.props;
+---
+
+<div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+  {
+    blogs.map((blog) => (
+      <a
+        href={`/${locale}/blog/${blog.slug}`}
+        class="group block h-full"
+        data-astro-prefetch
+      >
+        <article class="flex h-full flex-col overflow-hidden rounded-xl border border-line bg-surface transition-colors group-hover:border-line-strong">
+          {blog.thumbnail ? (
+            <div class="relative aspect-video overflow-hidden border-b border-line bg-inset">
+              <img
+                src={blog.thumbnail}
+                alt={blog.title}
+                class="h-full w-full object-cover object-top"
+              />
+            </div>
+          ) : (
+            <BlogCover
+              title={blog.title}
+              slug={blog.slug}
+              date={blog.date}
+              categories={blog.categories}
+              tags={blog.tags}
+            />
+          )}
+
+          <div class="flex flex-1 flex-col p-5">
+            {blog.thumbnail && (
+              <>
+                <div class="flex items-center gap-2 font-mono text-xs text-subtle">
+                  <time datetime={blog.date}>
+                    {blog.date}
+                  </time>
+                  <span aria-hidden="true">·</span>
+                  <span class="text-accent">
+                    {blog.categories?.[0] ?? 'notes'}
+                  </span>
+                </div>
+
+                <h2 class="mt-3 font-mono text-base font-medium leading-snug transition-colors group-hover:text-accent">
+                  {blog.title}
+                </h2>
+              </>
+            )}
+
+            {blog.description && (
+              <p class="mt-2 line-clamp-3 text-sm leading-relaxed text-muted">
+                {blog.description}
+              </p>
+            )}
+
+            {blog.thumbnail && blog.tags && blog.tags.length > 0 && (
+              <div class="mt-4 flex flex-wrap gap-x-2 gap-y-1 font-mono text-xs text-subtle">
+                {blog.tags.slice(0, 3).map((tag) => (
+                  <span>#{tag}</span>
+                ))}
+              </div>
+            )}
+
+            <span class="mt-auto border-t border-line pt-4 font-mono text-xs text-accent">
+              read →
+            </span>
+          </div>
+        </article>
+      </a>
+    ))
+  }
+</div>

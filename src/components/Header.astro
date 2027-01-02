@@ -8,91 +8,127 @@ interface Props {
 const {locale} = Astro.props;
 
 const navLinks = [
-  {href: `/${locale}/now`, label: 'Now'},
-  {href: `/${locale}/projects`, label: 'Projects'},
-  {href: `/${locale}/blog`, label: 'Blog'},
-  {href: `/${locale}/about`, label: 'About'},
+  {href: `/${locale}/now`, label: 'now'},
+  {href: `/${locale}/projects`, label: 'projects'},
+  {href: `/${locale}/blog`, label: 'blog'},
+  {href: `/${locale}/about`, label: 'about'},
 ];
 
 const currentPath = Astro.url.pathname;
 const isActive = (href: string) =>
   currentPath === href || currentPath.startsWith(`${href}/`);
+
+const otherLocale = locale === 'en' ? 'id' : 'en';
+const rest = currentPath.replace(new RegExp(`^/${locale}`), '') || '';
+const localeHref = `/${otherLocale}${rest}`;
 ---
 
-<header
-  class="fixed top-0 left-0 right-0 z-50 h-16 border-b border-gray-200 dark:border-white/5 bg-white/80 dark:bg-dark-bg/80 backdrop-blur-xl"
+<a
+  href="#main"
+  class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded focus:bg-accent focus:px-3 focus:py-2 focus:font-mono focus:text-sm focus:text-accent-fg"
 >
-  <div class="h-full px-4 md:px-8 max-w-7xl mx-auto flex items-center justify-between">
-    <!-- Mobile burger -->
-    <button
-      id="mobile-menu-toggle"
-      class="sm:hidden text-gray-600 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white p-2 rounded-lg transition-colors"
-      aria-label="Toggle menu"
-    >
-      <svg
-        id="burger-icon"
-        class="w-6 h-6"
-        fill="none"
-        viewBox="0 0 24 24"
-        stroke="currentColor"
-      >
-        <path
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-width="2"
-          d="M4 6h16M4 12h16M4 18h16"></path>
-      </svg>
-      <svg
-        id="close-icon"
-        class="w-6 h-6 hidden"
-        fill="none"
-        viewBox="0 0 24 24"
-        stroke="currentColor"
-      >
-        <path
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-width="2"
-          d="M6 18L18 6M6 6l12 12"></path>
-      </svg>
-    </button>
+  skip to content
+</a>
 
-    <!-- Logo -->
-    <a
-      href={`/${locale}`}
-      class="group flex items-center gap-2 py-1.5 transition-all duration-300 hover:scale-105"
-      data-astro-prefetch
-    >
-      <h2
-        class="text-xl font-bold bg-gradient-neon bg-clip-text text-transparent transition-all duration-300 group-hover:brightness-125"
+<header
+  class="fixed inset-x-0 top-0 z-50 h-16 border-b border-line bg-bg/85 backdrop-blur-md"
+>
+  <div
+    class="mx-auto flex h-full max-w-6xl items-center justify-between gap-3 px-4 md:px-8"
+  >
+    <div class="flex items-center gap-2">
+      <!-- Mobile burger -->
+      <button
+        id="mobile-menu-toggle"
+        type="button"
+        class="flex h-10 w-10 items-center justify-center rounded-lg border border-line font-mono text-sm text-muted transition-colors hover:border-line-strong hover:text-fg sm:hidden"
+        aria-label="Toggle menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
       >
-        Djoni&apos;s Den
-      </h2>
-    </a>
+        <svg
+          id="burger-icon"
+          class="h-5 w-5"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+        <svg
+          id="close-icon"
+          class="hidden h-5 w-5"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+
+      <!-- Prompt-style logo -->
+      <a
+        href={`/${locale}`}
+        class="group flex items-center gap-1.5 rounded-lg py-1.5 font-mono text-sm"
+        data-astro-prefetch
+      >
+        <span class="text-accent">alvin@djoni</span><span class="text-subtle">:</span
+        ><span class="text-muted transition-colors group-hover:text-fg">~</span><span
+          class="text-accent"
+          >$</span
+        >
+      </a>
+    </div>
 
     <!-- Desktop nav -->
-    <nav class="hidden sm:flex items-center gap-1">
+    <nav class="hidden items-center gap-1 sm:flex" aria-label="Main">
       {
         navLinks.map((link) => (
           <a
             href={link.href}
             aria-current={isActive(link.href) ? 'page' : undefined}
             class:list={[
-              'relative px-3 py-2 text-sm font-medium transition-colors duration-200 focus-ring rounded-lg',
+              'flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-mono text-sm transition-colors',
               isActive(link.href)
-                ? 'text-gray-900 dark:text-white font-semibold bg-gray-100 dark:bg-white/10'
-                : 'text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white',
+                ? 'bg-accent-soft text-accent'
+                : 'text-muted hover:bg-inset hover:text-fg',
             ]}
             data-astro-prefetch
           >
+            <span
+              class:list={[
+                'text-xs',
+                isActive(link.href) ? 'text-accent' : 'text-subtle',
+              ]}
+              aria-hidden="true"
+            >
+              /
+            </span>
             {link.label}
           </a>
         ))
       }
-      <div class="ml-2">
-        <DarkModeToggle client:load />
-      </div>
     </nav>
+
+    <div class="flex items-center gap-1.5">
+      <a
+        href={localeHref}
+        hreflang={otherLocale}
+        class="rounded-lg border border-line px-2.5 py-1.5 font-mono text-xs uppercase text-muted transition-colors hover:border-line-strong hover:text-fg"
+        aria-label={otherLocale === 'id' ? 'Ganti ke Bahasa Indonesia' : 'Switch to English'}
+      >
+        {otherLocale}
+      </a>
+      <DarkModeToggle client:load />
+    </div>
   </div>
 </header>
 
@@ -104,28 +140,38 @@ const isActive = (href: string) =>
   >
   </div>
   <nav
-    class="absolute left-0 top-16 w-72 h-[calc(100vh-4rem)] bg-white/95 dark:bg-dark-card/95 backdrop-blur-xl border-r border-gray-200 dark:border-white/10 p-4 flex flex-col gap-1 transform -translate-x-full transition-transform duration-300"
+    class="win absolute left-0 top-16 h-[calc(100vh-4rem)] w-72 -translate-x-full rounded-none rounded-br-lg border-l-0 border-t-0 p-3 transition-transform duration-300"
     id="mobile-menu-panel"
+    aria-label="Mobile"
   >
-    {
-      navLinks.map((link) => (
-        <a
-          href={link.href}
-          aria-current={isActive(link.href) ? 'page' : undefined}
-          class:list={[
-            'block px-4 py-3 text-base font-medium rounded-lg transition-all duration-200',
-            isActive(link.href)
-              ? 'text-gray-900 dark:text-white font-semibold bg-gray-100 dark:bg-white/10'
-              : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100 dark:text-gray-400 dark:hover:text-white dark:hover:bg-white/5',
-          ]}
-          data-astro-prefetch
-        >
-          {link.label}
-        </a>
-      ))
-    }
-    <div class="px-4 py-3">
-      <DarkModeToggle client:load />
+    <p class="px-3 pb-2 pt-1 font-mono text-xs text-subtle">$ cd ~</p>
+    <div class="flex flex-col gap-1">
+      {
+        navLinks.map((link) => (
+          <a
+            href={link.href}
+            aria-current={isActive(link.href) ? 'page' : undefined}
+            class:list={[
+              'block rounded-lg px-3 py-3 font-mono text-base transition-colors',
+              isActive(link.href)
+                ? 'bg-accent-soft text-accent'
+                : 'text-muted hover:bg-inset hover:text-fg',
+            ]}
+            data-astro-prefetch
+          >
+            ~/{link.label}
+          </a>
+        ))
+      }
+    </div>
+    <div class="mt-3 border-t border-line px-3 pt-3">
+      <a
+        href={localeHref}
+        hreflang={otherLocale}
+        class="font-mono text-sm text-muted hover:text-fg"
+      >
+        $ locale --set {otherLocale}
+      </a>
     </div>
   </nav>
 </div>
@@ -141,6 +187,7 @@ const isActive = (href: string) =>
     let isOpen = false;
 
     function updateMenu() {
+      toggle.setAttribute('aria-expanded', String(isOpen));
       if (isOpen) {
         menu.classList.remove('hidden');
         burgerIcon.classList.add('hidden');
@@ -166,6 +213,13 @@ const isActive = (href: string) =>
     backdrop.addEventListener('click', () => {
       isOpen = false;
       updateMenu();
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && isOpen) {
+        isOpen = false;
+        updateMenu();
+      }
     });
 
     // Close menu on route change (view transitions)

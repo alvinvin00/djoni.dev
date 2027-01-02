@@ -1,16 +1,84 @@
-import {useState} from 'react';
+import {useEffect, useState} from 'react';
 
 type Status = 'idle' | 'sending' | 'sent' | 'error';
 
 const initialForm = {name: '', email: '', message: '', company: ''};
 
-export function ContactForm() {
+const copy = {
+  en: {
+    command: 'send-message --to alvin',
+    heading: 'Get in touch',
+    intro:
+      'Have a project in mind or just want to chat? Send me a message.',
+    name: 'Name',
+    namePlaceholder: 'Your name',
+    email: 'Email',
+    emailPlaceholder: 'your.email@example.com',
+    message: 'Message',
+    messagePlaceholder: 'Tell me about your project or idea...',
+    send: 'send message',
+    sending: 'sending…',
+    sent: 'message sent',
+    sentNote: "Thanks! I'll get back to you soon.",
+    genericError: 'Could not send the message.',
+    disclaimerTitle: 'Important Disclaimer',
+    govNotice: 'Government Officials Notice',
+    govBody:
+      'Government Officials are barred from contacting me for Government projects for any reason.',
+    stanceBody:
+      'This is a principled stance regarding government corruption and ethical practices in the IT sector. I will not accept projects from government entities or officials.',
+    learnMore: 'Learn more about the Amsal Sitepu case →',
+    understand:
+      "I understand and I'm not a government official",
+    cancel: 'cancel',
+    continue: 'continue',
+  },
+  id: {
+    command: 'send-message --to alvin',
+    heading: 'Hubungi saya',
+    intro:
+      'Punya ide proyek atau sekadar ingin ngobrol? Kirim pesan ke saya.',
+    name: 'Nama',
+    namePlaceholder: 'Nama kamu',
+    email: 'Email',
+    emailPlaceholder: 'email@contoh.com',
+    message: 'Pesan',
+    messagePlaceholder: 'Ceritakan proyek atau idemu...',
+    send: 'kirim pesan',
+    sending: 'mengirim…',
+    sent: 'pesan terkirim ✓',
+    sentNote: 'Terima kasih! Saya akan membalas secepatnya.',
+    genericError: 'Pesan gagal dikirim.',
+    disclaimerTitle: 'Disclaimer Penting',
+    govNotice: 'Pemberitahuan untuk Pejabat Pemerintah',
+    govBody:
+      'Pejabat Pemerintah dilarang menghubungi saya untuk proyek pemerintah dengan alasan apa pun.',
+    stanceBody:
+      'Ini sikap berprinsip soal korupsi pemerintah dan praktik etis di sektor IT. Saya tidak menerima proyek dari entitas atau pejabat pemerintah.',
+    learnMore: 'Pelajari kasus Amsal Sitepu →',
+    understand: 'Saya paham dan saya bukan pejabat pemerintah',
+    cancel: 'batal',
+    continue: 'lanjut',
+  },
+} as const;
+
+export function ContactForm({locale = 'en'}: {locale?: string}) {
+  const t = copy[locale === 'id' ? 'id' : 'en'];
   const [opened, setOpened] = useState(false);
   const [disclaimerChecked, setDisclaimerChecked] = useState(false);
   const [status, setStatus] = useState<Status>('idle');
   const [error, setError] = useState('');
   const [pendingSubmit, setPendingSubmit] = useState(false);
   const [formData, setFormData] = useState(initialForm);
+
+  useEffect(() => {
+    if (!opened) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpened(false);
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [opened]);
 
   const send = async () => {
     setStatus('sending');
@@ -31,14 +99,14 @@ export function ContactForm() {
         const data = (await res.json().catch(() => null)) as {
           error?: string;
         } | null;
-        throw new Error(data?.error ?? 'Could not send the message.');
+        throw new Error(data?.error ?? t.genericError);
       }
       setStatus('sent');
       setFormData(initialForm);
       setDisclaimerChecked(false);
     } catch (e) {
       setStatus('error');
-      setError(e instanceof Error ? e.message : 'Could not send the message.');
+      setError(e instanceof Error ? e.message : t.genericError);
     }
   };
 
@@ -63,212 +131,224 @@ export function ContactForm() {
     }
   };
 
-  const set = (key: keyof typeof initialForm) =>
+  const set =
+    (key: keyof typeof initialForm) =>
     (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
       setFormData({...formData, [key]: e.target.value});
 
+  const labelClass = 'mb-2 block font-mono text-xs text-muted';
   const inputClass =
-    'w-full bg-white/70 dark:bg-white/5 border-2 border-neon-purple/30 dark:border-neon-cyan/30 text-gray-900 dark:text-white placeholder-gray-500 focus:border-neon-purple dark:focus:border-neon-cyan transition-all duration-300 rounded-lg px-4 py-3 outline-none';
+    'w-full rounded-lg border border-line bg-inset px-3.5 py-2.5 text-sm text-fg placeholder-subtle outline-none transition-colors focus:border-accent';
 
   return (
-    <section className="w-full max-w-2xl mx-auto px-4 py-20">
-      <div className="glass-card-light p-8 md:p-12 dark:glass-card-dark">
-        <h3 className="text-3xl font-bold mb-2 text-center bg-gradient-neon bg-clip-text text-transparent">
-          Get In Touch
-        </h3>
-        <p className="text-gray-600 dark:text-gray-300 text-center mb-8">
-          Have a project in mind or just want to chat? Send me a message.
-        </p>
+    <section
+      id="contact"
+      className="mx-auto w-full max-w-6xl border-t border-line px-4 py-20 md:px-8"
+    >
+      <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr]">
+        <div>
+          <p className="font-mono text-xs text-accent">
+            <span className="text-subtle">$</span> {t.command}
+          </p>
+          <h2 className="mt-2 text-3xl font-medium sm:text-4xl">{t.heading}</h2>
+          <p className="mt-3 max-w-sm leading-relaxed text-muted">
+            {t.intro}
+          </p>
+          <div className="mt-6 flex flex-wrap gap-2 font-mono text-xs text-muted">
+            <span className="chip">
+              <span className="text-accent">#</span> location: Indonesia
+            </span>
+            <span className="chip">
+              <span className="text-accent">#</span> channel: email
+            </span>
+          </div>
+        </div>
 
-        <form onSubmit={handleSubmit} className="space-y-6">
-          <div>
-            <label
-              htmlFor="name"
-              className="block text-sm font-medium mb-2 text-gray-700 dark:text-gray-200"
-            >
-              Name
-            </label>
+        <div className="win">
+          <div className="win-bar">
+            <span className="win-dot bg-[#ff5f57]"></span>
+            <span className="win-dot bg-[#febc2e]"></span>
+            <span className="win-dot bg-[#28c840]"></span>
+            <span className="ml-3">compose — message.txt</span>
+          </div>
+
+          <form onSubmit={handleSubmit} className="space-y-5 p-6 sm:p-8">
+            <div className="grid gap-5 sm:grid-cols-2">
+              <div>
+                <label htmlFor="name" className={labelClass}>
+                  {t.name}
+                </label>
+                <input
+                  id="name"
+                  type="text"
+                  placeholder={t.namePlaceholder}
+                  value={formData.name}
+                  onChange={set('name')}
+                  required
+                  className={inputClass}
+                />
+              </div>
+              <div>
+                <label htmlFor="email" className={labelClass}>
+                  {t.email}
+                </label>
+                <input
+                  id="email"
+                  type="email"
+                  placeholder={t.emailPlaceholder}
+                  value={formData.email}
+                  onChange={set('email')}
+                  required
+                  className={inputClass}
+                />
+              </div>
+            </div>
+
+            <div>
+              <label htmlFor="message" className={labelClass}>
+                {t.message}
+              </label>
+              <textarea
+                id="message"
+                placeholder={t.messagePlaceholder}
+                value={formData.message}
+                onChange={set('message')}
+                required
+                rows={5}
+                className={`${inputClass} resize-none`}
+              />
+            </div>
+
+            {/* Honeypot: hidden from real users, catches naive bots */}
             <input
-              id="name"
               type="text"
-              placeholder="Your name"
-              value={formData.name}
-              onChange={set('name')}
-              required
-              className={inputClass}
+              name="company"
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              value={formData.company}
+              onChange={set('company')}
+              className="hidden"
             />
-          </div>
 
-          <div>
-            <label
-              htmlFor="email"
-              className="block text-sm font-medium mb-2 text-gray-700 dark:text-gray-200"
+            <button
+              type="submit"
+              disabled={status === 'sending' || status === 'sent'}
+              className="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-3 font-mono text-sm font-medium text-accent-fg transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
             >
-              Email
-            </label>
-            <input
-              id="email"
-              type="email"
-              placeholder="your.email@example.com"
-              value={formData.email}
-              onChange={set('email')}
-              required
-              className={inputClass}
-            />
-          </div>
+              <span aria-hidden="true">$</span>
+              {status === 'sending'
+                ? t.sending
+                : status === 'sent'
+                  ? t.sent
+                  : t.send}
+            </button>
 
-          <div>
-            <label
-              htmlFor="message"
-              className="block text-sm font-medium mb-2 text-gray-700 dark:text-gray-200"
-            >
-              Message
-            </label>
-            <textarea
-              id="message"
-              placeholder="Tell me about your project or idea..."
-              value={formData.message}
-              onChange={set('message')}
-              required
-              rows={5}
-              className={`${inputClass} resize-none`}
-            />
-          </div>
-
-          {/* Honeypot: hidden from real users, catches naive bots */}
-          <input
-            type="text"
-            name="company"
-            tabIndex={-1}
-            autoComplete="off"
-            aria-hidden="true"
-            value={formData.company}
-            onChange={set('company')}
-            className="hidden"
-          />
-
-          <button
-            type="submit"
-            disabled={status === 'sending' || status === 'sent'}
-            className="w-full bg-gradient-neon text-white font-semibold py-3 rounded-lg hover:shadow-neon-purple-lg transition-all duration-300 hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
-          >
-            {status === 'sending'
-              ? 'Sending…'
-              : status === 'sent'
-                ? 'Message sent ✓'
-                : 'Send Message'}
-          </button>
-
-          {status === 'sent' && (
-            <p className="text-sm text-green-600 dark:text-green-400 text-center">
-              Thanks! I&apos;ll get back to you soon.
-            </p>
-          )}
-          {status === 'error' && (
-            <p
-              role="alert"
-              className="text-sm text-red-600 dark:text-red-400 text-center"
-            >
-              {error}
-            </p>
-          )}
-        </form>
+            {status === 'sent' && (
+              <p
+                role="status"
+                className="font-mono text-sm text-accent"
+              >
+                {t.sentNote}
+              </p>
+            )}
+            {status === 'error' && (
+              <p role="alert" className="font-mono text-sm text-danger">
+                {error}
+              </p>
+            )}
+          </form>
+        </div>
       </div>
 
-      {/* Modal */}
+      {/* Disclaimer modal */}
       {opened && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="disclaimer-title"
+        >
           <button
             type="button"
             aria-label="Close disclaimer"
-            className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+            className="absolute inset-0 bg-black/70 backdrop-blur-sm"
             onClick={() => setOpened(false)}
           />
-          <div className="relative glass-card-light border-2 border-neon-purple/50 rounded-xl p-6 w-full max-w-lg animate-scale-in dark:glass-card-dark">
-            <div className="flex items-center justify-between mb-4">
-              <h3 className="text-2xl font-bold bg-gradient-neon bg-clip-text text-transparent">
-                Important Disclaimer
-              </h3>
-              <button
-                type="button"
-                onClick={() => setOpened(false)}
-                className="text-gray-500 hover:text-gray-900 transition-colors dark:text-gray-400 dark:hover:text-white"
-                aria-label="Close"
-              >
-                <svg
-                  aria-hidden="true"
-                  className="w-6 h-6"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M6 18L18 6M6 6l12 12"
-                  />
-                </svg>
-              </button>
+          <div className="win relative w-full max-w-lg border-line-strong">
+            <div className="win-bar">
+              <span className="win-dot bg-[#ff5f57]"></span>
+              <span className="win-dot bg-[#febc2e]"></span>
+              <span className="win-dot bg-[#28c840]"></span>
+              <span className="ml-3">disclaimer.md</span>
             </div>
 
-            <div className="space-y-4">
-              <div className="p-4 rounded-lg bg-red-500/10 border border-red-500/30 dark:bg-red-500/20">
-                <h4 className="font-bold text-red-600 mb-2 dark:text-red-400">
-                  ⚠️ Government Officials Notice
+            <div className="max-h-[70vh] space-y-4 overflow-y-auto p-6">
+              <div className="flex items-center justify-between gap-4">
+                <h3
+                  id="disclaimer-title"
+                  className="text-xl font-medium text-fg"
+                >
+                  {t.disclaimerTitle}
+                </h3>
+                <button
+                  type="button"
+                  onClick={() => setOpened(false)}
+                  className="font-mono text-xs text-subtle transition-colors hover:text-fg"
+                >
+                  [x]
+                </button>
+              </div>
+
+              <div className="rounded-lg border border-danger/40 bg-danger/10 p-4">
+                <h4 className="mb-2 font-mono text-sm font-medium text-danger">
+                  {t.govNotice}
                 </h4>
-                <p className="text-gray-700 dark:text-gray-200 text-sm">
-                  Government Officials are barred from contacting me for
-                  Government projects for any reason.
+                <p className="text-sm leading-relaxed text-muted">
+                  {t.govBody}
                 </p>
               </div>
 
-              <p className="text-gray-600 dark:text-gray-200 text-sm">
-                This is a principled stance regarding government corruption and
-                ethical practices in the IT sector. I will not accept projects
-                from government entities or officials.
+              <p className="text-sm leading-relaxed text-muted">
+                {t.stanceBody}
               </p>
 
               <a
                 href="https://en.wikipedia.org/wiki/Amsal_Sitepu_case"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-neon-purple hover:text-neon-purple-dark transition-colors duration-300 underline text-sm inline-block dark:text-neon-cyan dark:hover:text-neon-purple"
+                className="link-underline inline-block font-mono text-xs text-accent"
               >
-                Learn more about the Amsal Sitepu case →
+                {t.learnMore}
               </a>
 
-              <div className="mt-4">
-                <label className="flex items-center gap-3 cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={disclaimerChecked}
-                    onChange={(e) => setDisclaimerChecked(e.target.checked)}
-                    className="w-5 h-5 border-2 border-neon-purple/30 dark:border-neon-cyan/30 rounded bg-transparent text-neon-purple focus:ring-neon-purple"
-                  />
-                  <span className="text-gray-700 dark:text-gray-200 text-sm">
-                    I understand and I&apos;m not a government official
-                  </span>
-                </label>
-              </div>
+              <label className="flex cursor-pointer items-start gap-3 pt-1">
+                <input
+                  type="checkbox"
+                  checked={disclaimerChecked}
+                  onChange={(e) => setDisclaimerChecked(e.target.checked)}
+                  className="mt-0.5 h-4 w-4 accent-[var(--accent)]"
+                />
+                <span className="text-sm text-fg">{t.understand}</span>
+              </label>
+            </div>
 
-              <div className="flex justify-end gap-3 mt-4">
-                <button
-                  type="button"
-                  onClick={() => setOpened(false)}
-                  className="px-4 py-2 text-gray-500 hover:text-gray-900 transition-colors dark:text-gray-400 dark:hover:text-white"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="button"
-                  onClick={acceptDisclaimer}
-                  disabled={!disclaimerChecked}
-                  className="px-4 py-2 bg-gradient-neon text-white rounded-lg hover:shadow-neon-purple-lg transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
-                >
-                  Continue
-                </button>
-              </div>
+            <div className="flex justify-end gap-3 border-t border-line bg-inset px-6 py-4">
+              <button
+                type="button"
+                onClick={() => setOpened(false)}
+                className="rounded-lg px-4 py-2 font-mono text-sm text-muted transition-colors hover:text-fg"
+              >
+                {t.cancel}
+              </button>
+              <button
+                type="button"
+                onClick={acceptDisclaimer}
+                disabled={!disclaimerChecked}
+                className="rounded-lg bg-accent px-4 py-2 font-mono text-sm font-medium text-accent-fg transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                {t.continue}
+              </button>
             </div>
           </div>
         </div>

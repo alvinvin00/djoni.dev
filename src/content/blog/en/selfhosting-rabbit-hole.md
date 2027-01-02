@@ -4,7 +4,6 @@ author: Alvin Leonardo
 date: 2026-09-10
 lang: en
 slug: selfhosting-rabbit-hole
-thumbnail: /media/projects/taniyuk/taniyuk.png
 description: I just wanted a private game server. Two years later, I'm running my own infrastructure. Here's what happened.
 categories:
   - devops

@@ -2,7 +2,7 @@
 title: Simponi Mobile
 slug: simponi
 lang: en
-description: 2nd generation of "Interactive Online Learning System" mobile app at MDP University powered by Flutter.
+description: Second-generation mobile app for MDP University's Interactive Online Learning System, rebuilt with Flutter for lecturers and students.
 thumbnail: /media/projects/simponi/screen-1.webp
 author: Alvin Leonardo
 date: 2021-11-01
@@ -22,16 +22,16 @@ tags:
   - android
 ---
 
-Simponi, which stands for "Interactive Online Learning System" are used at MDP University as a tool for both educators
-and students to manage and monitor their academic process.
+Simponi (Sistem Pembelajaran Online Interaktif — Interactive Online Learning System) is MDP University's academic platform for lecturers and students to manage and monitor courses and academic activity.
 
-We developed the 2nd generation of Simponi mobile app using Flutter since the 1st one are delisted from App Store.
+This project is the second generation of the Simponi mobile app, rebuilt with Flutter after the first generation was delisted from the app store.
 
-Tech Stack used:
+## Highlights
 
-* Flutter
+- Rebuilt the mobile app with Flutter
+- Academic management and monitoring for educators and students
+- UI/UX design and mobile app development
 
-Job responsibilities:
+## Tech stack
 
-* Designing the UI/UX
-* Developing the app
+Flutter, Android.

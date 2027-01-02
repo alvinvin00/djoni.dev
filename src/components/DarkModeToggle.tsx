@@ -2,7 +2,7 @@ import {Moon, Sun} from 'lucide-react';
 import {useEffect, useState} from 'react';
 
 export function DarkModeToggle() {
-  const [isDark, setIsDark] = useState(false);
+  const [isDark, setIsDark] = useState(true);
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -27,9 +27,9 @@ export function DarkModeToggle() {
       <button
         type="button"
         aria-label="Toggle color scheme"
-        className="relative overflow-hidden rounded-full border-2 border-neon-purple/50 dark:border-neon-cyan/50 p-2 opacity-50"
+        className="flex h-9 w-9 items-center justify-center rounded-lg border border-line text-muted"
       >
-        <Sun className="w-5 h-5 text-neon-purple" />
+        <Sun className="h-4 w-4" />
       </button>
     );
   }
@@ -38,15 +38,15 @@ export function DarkModeToggle() {
     <button
       type="button"
       onClick={toggle}
-      aria-label="Toggle color scheme"
-      className="relative overflow-hidden rounded-full border-2 border-neon-purple/50 dark:border-neon-cyan/50 transition-all duration-300 hover:border-neon-purple dark:hover:border-neon-cyan hover:shadow-neon-purple dark:hover:shadow-neon-cyan group p-2"
+      aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+      title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+      className="flex h-9 w-9 items-center justify-center rounded-lg border border-line text-muted transition-colors hover:border-line-strong hover:text-accent"
     >
       {isDark ? (
-        <Moon className="w-5 h-5 text-neon-cyan transition-all duration-300 group-hover:scale-110 group-hover:rotate-12" />
+        <Sun className="h-4 w-4" />
       ) : (
-        <Sun className="w-5 h-5 text-neon-purple transition-all duration-300 group-hover:scale-110 group-hover:rotate-12" />
+        <Moon className="h-4 w-4" />
       )}
-      <span className="absolute inset-0 bg-gradient-to-r from-neon-purple/10 to-neon-cyan/10 opacity-0 transition-opacity duration-300 group-hover:opacity-100 rounded-full" />
     </button>
   );
 }

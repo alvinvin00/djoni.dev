@@ -1,6 +1,7 @@
 ---
 import {getCollection, render} from 'astro:content';
 import dayjs from 'dayjs';
+import BlogCover from '@/components/BlogCover.astro';
 import Layout from '@/layouts/Layout.astro';
 
 export async function getStaticPaths() {
@@ -11,6 +12,7 @@ export async function getStaticPaths() {
 }
 
 const {locale, slug} = Astro.params;
+const isId = locale === 'id';
 const blogs = await getCollection('blog');
 const blog = blogs.find((b) => b.data.slug === slug && b.data.lang === locale);
 
@@ -22,61 +24,86 @@ const {Content} = await render(blog);
 ---
 
 <Layout locale={locale} title={`${blog.data.title} | Blog | Djoni's Den`}>
-    <article class="min-h-screen pt-24 pb-16">
-        <div class="max-w-3xl mx-auto px-4 md:px-8">
-            <!-- Breadcrumb -->
-            <nav class="mb-8">
-                <a
-                        href={`/${locale}/blog`}
-                        class="text-sm text-gray-500 hover:text-neon-purple transition-colors inline-flex items-center gap-1"
-                        data-astro-prefetch
-                >
-                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
-                    </svg>
-                    Back to Blog
-                </a>
-            </nav>
+  <article class="pt-28 pb-20 md:pt-32">
+    <div class="mx-auto max-w-3xl px-4 md:px-8">
+      <!-- Breadcrumb -->
+      <nav class="mb-8" aria-label="Breadcrumb">
+        <a
+          href={`/${locale}/blog`}
+          class="inline-flex items-center gap-1.5 font-mono text-xs text-muted transition-colors hover:text-accent"
+          data-astro-prefetch
+        >
+          <span class="text-subtle">$</span> cd ../blog
+        </a>
+      </nav>
 
-            <!-- Header -->
-            <header class="mb-10">
-                <div class="flex flex-wrap gap-2 mb-4">
-                    {blog.data.tags?.map((tag: string) => (
-                            <span class="px-3 py-1 text-xs font-medium rounded-full bg-gray-100 text-gray-600 border border-gray-200 dark:bg-white/5 dark:text-gray-400 dark:border-white/10">
-              {tag}
-            </span>
-                    ))}
-                </div>
+      <!-- Header -->
+      <header class="mb-10">
+        {blog.data.tags && blog.data.tags.length > 0 && (
+          <div class="mb-4 flex flex-wrap gap-x-3 gap-y-1 font-mono text-xs text-accent">
+            {blog.data.tags.map((tag: string) => (
+              <span>#{tag}</span>
+            ))}
+          </div>
+        )}
 
-                <h1 class="text-3xl md:text-5xl font-bold mb-6 leading-tight">
-                    {blog.data.title}
-                </h1>
+        <h1 class="text-3xl font-medium leading-tight sm:text-4xl md:text-5xl">
+          {blog.data.title}
+        </h1>
 
-                <div class="flex items-center gap-4 text-sm text-gray-500">
-                    <time>{dayjs(blog.data.date).format('MMMM D, YYYY')}</time>
-                    {blog.data.author && (
-                            <span class="flex items-center gap-1">
-              <span class="w-1 h-1 rounded-full bg-gray-600"/>
-                                {blog.data.author}
-            </span>
-                    )}
-                </div>
-            </header>
-
-            {blog.data.thumbnail && (
-                    <div class="mb-10 rounded-2xl overflow-hidden border border-gray-200 dark:border-white/5">
-                        <img
-                                src={blog.data.thumbnail}
-                                alt={blog.data.title}
-                                class="w-full max-h-[50vh] object-cover"
-                        />
-                    </div>
-            )}
-
-            <!-- Content -->
-            <div class="prose prose-lg max-w-none dark:prose-invert">
-                <Content/>
-            </div>
+        <div class="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-subtle">
+          <time dateTime={blog.data.date}>
+            {dayjs(blog.data.date).format('YYYY-MM-DD')}
+          </time>
+          {blog.data.author && (
+            <>
+              <span aria-hidden="true">·</span>
+              <span>{blog.data.author}</span>
+            </>
+          )}
+          {blog.data.categories?.[0] && (
+            <>
+              <span aria-hidden="true">·</span>
+              <span class="text-amber">{blog.data.categories[0]}</span>
+            </>
+          )}
         </div>
-    </article>
+      </header>
+
+      {blog.data.thumbnail ? (
+        <div class="mb-12 overflow-hidden rounded-xl border border-line bg-inset">
+          <img
+            src={blog.data.thumbnail}
+            alt={blog.data.title}
+            class="max-h-[50vh] w-full object-cover object-top"
+          />
+        </div>
+      ) : (
+        <BlogCover
+          variant="banner"
+          title={blog.data.title}
+          slug={blog.data.slug}
+          date={blog.data.date}
+          description={blog.data.description}
+          categories={blog.data.categories}
+          tags={blog.data.tags}
+        />
+      )}
+
+      <!-- Content -->
+      <div class="prose prose-base max-w-none sm:prose-lg">
+        <Content />
+      </div>
+
+      <div class="mt-14 border-t border-line pt-6 font-mono text-xs text-subtle">
+        <a
+          href={`/${locale}/blog`}
+          class="text-muted transition-colors hover:text-accent"
+          data-astro-prefetch
+        >
+          ← {isId ? 'semua tulisan' : 'all posts'}
+        </a>
+      </div>
+    </div>
+  </article>
 </Layout>

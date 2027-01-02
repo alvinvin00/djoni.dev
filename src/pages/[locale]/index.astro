@@ -23,6 +23,7 @@ const featuredProjects = allProjects
     description: p.data.description,
     thumbnail: p.data.thumbnail,
     date: p.data.date,
+    status: p.data.status,
     tags: p.data.tags,
     github: p.data.github,
     link: p.data.link,
@@ -30,9 +31,9 @@ const featuredProjects = allProjects
 ---
 
 <Layout locale={locale}>
-  <HomeHero locale={locale} />
+  <HomeHero locale={locale} projects={featuredProjects} />
 
   <FeaturedProjects locale={locale} projects={featuredProjects} />
 
-  <ContactForm client:load />
+  <ContactForm client:load locale={locale} />
 </Layout>

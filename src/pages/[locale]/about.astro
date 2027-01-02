@@ -7,6 +7,7 @@ export function getStaticPaths() {
 }
 
 const {locale} = Astro.params;
+const isId = locale === 'id';
 const about = locale ? await getEntry('about', locale) : undefined;
 
 if (!about) {
@@ -56,81 +57,94 @@ const techByCategory = techStack.reduce<Record<string, string[]>>(
 );
 ---
 
-<Layout locale={locale} title={`About Me | Djoni's Den`}>
-  <div class="min-h-screen pt-24 pb-16">
-    <div class="max-w-3xl mx-auto px-4 md:px-8">
-      <!-- Header -->
-      <header class="mb-12 text-center">
-        <p class="text-sm font-medium text-neon-purple mb-3 tracking-wider uppercase">
-          {locale === 'id' ? 'Siapa Gue' : 'Who I Am'}
-        </p>
-        <h1 class="text-4xl md:text-6xl font-bold mb-6">
-          <span class="bg-gradient-neon bg-clip-text text-transparent">
-            {locale === 'id' ? 'Tentang Saya' : 'About Me'}
-          </span>
-        </h1>
-        <div class="flex flex-col items-center gap-2">
-          <h2 class="text-2xl font-bold text-gray-900 dark:text-white">
-            Alvin Leonardo <span class="bg-gradient-neon bg-clip-text text-transparent">Djoni</span>
-          </h2>
-          <p class="text-neon-purple font-medium">
-            {locale === 'id' ? 'Software Engineer' : 'Software Engineer'}
-          </p>
-          <p class="text-gray-500 text-sm">
-            {locale === 'id' ? 'System Development Staff di Thamrin Group' : 'System Development Staff at Thamrin Group'}
-          </p>
-        </div>
-      </header>
+<Layout
+  locale={locale}
+  title={isId ? "Tentang Saya | Djoni's Den" : "About Me | Djoni's Den"}
+>
+  <div class="mx-auto max-w-4xl px-4 pb-20 pt-28 md:px-8 md:pt-32">
+    <header class="mb-12">
+      <p class="font-mono text-xs text-accent">
+        <span class="text-subtle">$</span> whoami
+      </p>
+      <h1 class="mt-2 text-4xl font-medium sm:text-5xl">
+        {isId ? 'Tentang saya' : 'About me'}
+      </h1>
 
-      <!-- Content -->
-      <div class="bg-white border border-gray-200 shadow-sm rounded-2xl p-8 md:p-12 mb-8 reveal dark:bg-dark-card/50 dark:border-white/5 dark:shadow-none">
-        <div class="prose prose-lg max-w-none text-gray-700 dark:prose-invert dark:text-gray-300">
+      <div class="mt-6 flex flex-col gap-1 font-mono text-sm">
+        <p class="text-lg font-medium text-fg">
+          Alvin Leonardo <span class="text-accent">Djoni</span>
+        </p>
+        <p class="text-amber">Software Engineer</p>
+        <p class="text-muted">
+          {
+            isId
+              ? 'System Development Staff di Thamrin Group'
+              : 'System Development Staff at Thamrin Group'
+          }
+        </p>
+      </div>
+    </header>
+
+    <!-- Bio -->
+    <div class="win">
+      <div class="win-bar">
+        <span class="win-dot bg-[#ff5f57]"></span>
+        <span class="win-dot bg-[#febc2e]"></span>
+        <span class="win-dot bg-[#28c840]"></span>
+        <span class="ml-3">about.md</span>
+      </div>
+      <div class="p-6 sm:p-10">
+        <div class="prose prose-base max-w-none sm:prose-lg">
           <Content />
         </div>
       </div>
+    </div>
 
-      <!-- Tech Stack -->
-      <div class="mb-12 reveal reveal-delay-1">
-        <h3 class="text-lg font-semibold text-gray-900 mb-4 text-center dark:text-white">
-          {locale === 'id' ? 'Tech Stack' : 'Tech Stack'}
-        </h3>
-        <div class="space-y-5">
-          {Object.entries(techByCategory).map(([category, items]) => (
-            <div>
-              <p class="text-xs font-medium uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-2 text-center">
+    <!-- Tech stack -->
+    <section class="mt-16 border-t border-line pt-10">
+      <p class="font-mono text-xs text-accent">
+        <span class="text-subtle">$</span> tree ./stack
+      </p>
+      <h2 class="mt-2 text-2xl font-medium">Tech stack</h2>
+
+      <div class="mt-6 space-y-4">
+        {
+          Object.entries(techByCategory).map(([category, items]) => (
+            <div class="grid gap-2 sm:grid-cols-[8rem_1fr] sm:items-start">
+              <p class="pt-1 font-mono text-xs text-subtle">
                 {category}
               </p>
-              <div class="flex flex-wrap justify-center gap-2">
+              <div class="flex flex-wrap gap-2">
                 {items.map((name) => (
-                  <span class="px-3 py-1.5 text-sm font-medium rounded-lg bg-white border border-gray-200 text-gray-600 hover:text-neon-purple hover:border-neon-purple/30 transition-all duration-200 dark:bg-dark-card/50 dark:border-white/5 dark:text-gray-400">
+                  <span class="rounded-md border border-line bg-surface px-2.5 py-1 font-mono text-xs text-muted transition-colors hover:border-accent hover:text-accent">
                     {name}
                   </span>
                 ))}
               </div>
             </div>
-          ))}
-        </div>
+          ))
+        }
       </div>
+    </section>
 
-      <!-- Social Links -->
-      <div class="flex flex-wrap justify-center gap-4 reveal reveal-delay-2">
-        <a
-          href="https://github.com/alvinvin00"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="px-6 py-3 rounded-xl border border-gray-300 text-gray-600 hover:text-gray-900 hover:border-neon-purple/30 transition-all duration-300 focus-ring dark:border-gray-800 dark:text-gray-400 dark:hover:text-white"
-        >
-          GitHub
-        </a>
-        <a
-          href="https://linkedin.com/in/alvinleonardo"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="px-6 py-3 rounded-xl bg-gradient-neon text-white hover:shadow-neon-purple-lg transition-all duration-300 focus-ring"
-        >
-          LinkedIn
-        </a>
-      </div>
+    <!-- Social -->
+    <div class="mt-12 flex flex-wrap gap-3">
+      <a
+        href="https://github.com/alvinvin00"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex min-h-11 items-center gap-2 rounded-lg bg-accent px-5 py-2.5 font-mono text-sm font-medium text-accent-fg transition-opacity hover:opacity-90"
+      >
+        <span aria-hidden="true">→</span> GitHub
+      </a>
+      <a
+        href="https://linkedin.com/in/alvinleonardo"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex min-h-11 items-center gap-2 rounded-lg border border-line-strong px-5 py-2.5 font-mono text-sm text-fg transition-colors hover:border-accent hover:text-accent"
+      >
+        <span class="text-subtle" aria-hidden="true">↗</span> LinkedIn
+      </a>
     </div>
   </div>
 </Layout>
